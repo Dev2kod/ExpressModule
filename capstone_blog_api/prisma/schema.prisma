@@ -1,0 +1,47 @@
+// M1: just User. M3 adds Post. M4 adds Tag (M:N) and Comment (1:N).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  // TODO(milestone 3): posts Post[]
+  // TODO(milestone 4): comments Comment[]
+}
+
+// TODO(milestone 3):
+// model Post {
+//   id        Int      @id @default(autoincrement())
+//   title     String
+//   body      String
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+//   authorId  Int
+//   author    User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+//   tags      Tag[]
+//   comments  Comment[]
+//   @@index([authorId])
+// }
+
+// TODO(milestone 4):
+// model Tag { id Int @id @default(autoincrement()); name String @unique; posts Post[] }
+// model Comment {
+//   id        Int      @id @default(autoincrement())
+//   body      String
+//   createdAt DateTime @default(now())
+//   postId    Int
+//   post      Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+//   authorId  Int
+//   author    User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+//   @@index([postId])
+// }

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+
+# uploads (chapter 08 + mini-project 04)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# Test artifacts
+*.tsbuildinfo
