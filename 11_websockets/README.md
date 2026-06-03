@@ -4,24 +4,24 @@ Real-time, bidirectional. Two libraries cover almost everything: `ws` (lean, nat
 
 ## Files (in order)
 
-1. `ws_echo.ts` — native `ws` server, accept + echo + disconnect.
-2. `socketio_chat.ts` — socket.io chat with rooms.
-3. `client_page.ts` — Express route serving an HTML+JS test client.
-4. `connection_manager.ts` — typed manager class for broadcasting across rooms.
-5. `auth_over_ws.ts` — verifying JWT on the upgrade handshake.
+1. `ws_echo.js` — native `ws` server, accept + echo + disconnect.
+2. `socketio_chat.js` — socket.io chat with rooms.
+3. `client_page.js` — Express route serving an HTML+JS test client.
+4. `connection_manager.js` — typed manager class for broadcasting across rooms.
+5. `auth_over_ws.js` — verifying JWT on the upgrade handshake.
 
 ## Run them
 
 ```powershell
-npx tsx 11_websockets/ws_echo.ts             # then connect from a browser
-npx tsx 11_websockets/socketio_chat.ts
-npx tsx 11_websockets/client_page.ts         # open http://localhost:3000
-npx tsx 11_websockets/auth_over_ws.ts
+node 11_websockets/ws_echo.js             # then connect from a browser
+node 11_websockets/socketio_chat.js
+node 11_websockets/client_page.js         # open http://localhost:3000
+node 11_websockets/auth_over_ws.js
 ```
 
 ## Then
 
-- `npx tsx 11_websockets/exercises.ts` once you complete the TODOs.
+- `node 11_websockets/exercises.js` once you complete the TODOs.
 - Mini-project: **`mini_projects/05_realtime_notifications/`** — REST publish + WS subscribe.
 - Next: `12_advanced_topics/`.
 

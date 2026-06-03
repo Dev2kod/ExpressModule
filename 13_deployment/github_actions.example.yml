@@ -1,7 +1,8 @@
 # .github/workflows/ci.yml
 #
-# Lint + test against a real Postgres service container, then build and push
-# a Docker image. Adjust the registry login to whichever registry you use.
+# Lint + test against a real Postgres service container on every push.
+# This is a no-build Node app (run directly with `node`), so there's no
+# artifact to produce — deploy by pulling the code on your server.
 
 name: ci
 
@@ -58,28 +59,3 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app_test
           REDIS_URL: redis://localhost:6379
           JWT_SECRET: ci-secret-at-least-32-chars-long-x
-
-  build:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max

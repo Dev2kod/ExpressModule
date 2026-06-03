@@ -6,15 +6,15 @@ Build it from scratch using the spec in `../README.md`. Pick your file layout, p
 
 Suggested files:
 
-- `package.json`, `tsconfig.json` — extend `../../../tsconfig.base.json`
+- `package.json`
 - `prisma/schema.prisma`
-- `src/index.ts`
-- `src/app.ts`
-- `src/db.ts`
-- `src/routes/shorten.ts`
-- `src/routes/redirect.ts`
-- `src/routes/stats.ts`
-- `src/codeGen.ts`
+- `src/index.js`
+- `src/app.js`
+- `src/db.js`
+- `src/routes/shorten.js`
+- `src/routes/redirect.js`
+- `src/routes/stats.js`
+- `src/codeGen.js`
 
 Run:
 

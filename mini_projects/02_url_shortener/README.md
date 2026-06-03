@@ -18,7 +18,7 @@ A real DB-backed app. Postgres + Prisma. Click counter. Reusable short codes.
 ```powershell
 cd reference
 npm install
-docker compose -f ../../../docker-compose.yml up -d db   # from monorepo root
+# make sure your local Postgres is running (see ../../../SETUP.md)
 cp ../../../.env.example .env
 npx prisma migrate dev
 npm run dev

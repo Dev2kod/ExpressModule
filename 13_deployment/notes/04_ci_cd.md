@@ -2,16 +2,15 @@
 
 The two phases:
 
-1. **CI** — every push: lint, type-check, test. Fast, blocks merging.
-2. **CD** — only on main / tags: build image, push, deploy.
+1. **CI** — every push: lint, test. Fast, blocks merging.
+2. **CD** — only on main / tags: deploy the new code to the server.
 
 ## What to test in CI
 
 - Lint (`eslint`)
-- Type-check (`tsc --noEmit`)
 - Unit tests against in-memory deps (vitest)
 - Integration tests against a real Postgres (GitHub service container)
-- Smoke test against the built artifact (start the server, hit `/health`)
+- Smoke test: start the server, hit `/health`
 
 ## Matrix builds
 
@@ -27,30 +26,21 @@ strategy:
 
 `actions/setup-node@v4` with `cache: 'npm'` does the right thing. Don't `actions/cache` `node_modules` directly — caching the tarball cache is faster and avoids platform-mismatch bugs.
 
-## Build once, deploy many
+## Deploy the same commit you tested
 
-Build the image in CI. Tag it with the commit SHA. Deploy that SHA to staging, then to production. **Never** rebuild for prod — you risk shipping different code.
+This is a no-build Node app, so there's no image to produce — you deploy source. Deploy by checking out a specific commit SHA (or tag), not "whatever's on main right now," so the code running in prod is exactly what CI was green on. A simple server-side deploy script:
+
+```bash
+git fetch --all && git checkout "$SHA"
+npm ci
+npx prisma migrate deploy
+pm2 reload api
+```
 
 ## Migrations on deploy
 
-Two strategies:
-
-- **Run in container start command** — simple, but bad if multiple instances race.
-- **Run as a Kubernetes Job / one-shot step before rolling forward** — safer.
-
-For a single-VPS deploy:
-
-```dockerfile
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/index.js"]
-```
-
-For a multi-instance deploy, run `migrate deploy` once before scaling up:
-
-```bash
-docker compose run --rm api npx prisma migrate deploy
-docker compose up -d
-```
+Run `npx prisma migrate deploy` once per release, **before** reloading the app, so the new code never sees an old schema. With pm2 cluster mode all workers reload together after the migration, so there's no window where some workers run against the wrong schema.
 
 ## Rollback plan
 
-You need one. Easiest: keep the previous image tag pinned, deploy by changing one line. Migrations don't auto-rollback — write fix-forward migrations.
+You need one. Easiest: keep the previous commit SHA handy and re-run the deploy script against it. Migrations don't auto-rollback — write fix-forward migrations.

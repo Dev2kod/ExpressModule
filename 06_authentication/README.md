@@ -10,26 +10,26 @@ Three big rules:
 
 ## Files (in order)
 
-1. `password_hashing.ts` — `bcrypt.hash` / `compare`, cost factor.
-2. `jwt_basics.ts` — sign and verify, algorithms, expiry.
-3. `register_login.ts` — full register + login flow with Prisma.
-4. `auth_middleware.ts` — `requireAuth` middleware, `req.user` typing.
-5. `roles_rbac.ts` — `requireRole('admin')` higher-order middleware.
+1. `password_hashing.js` — `bcrypt.hash` / `compare`, cost factor.
+2. `jwt_basics.js` — sign and verify, algorithms, expiry.
+3. `register_login.js` — full register + login flow with Prisma.
+4. `auth_middleware.js` — `requireAuth` middleware, `req.user` typing.
+5. `roles_rbac.js` — `requireRole('admin')` higher-order middleware.
 6. `swagger_bearer.md` — declaring Bearer auth in OpenAPI (ch 12).
 
 ## Run them
 
 ```powershell
-npx tsx 06_authentication/password_hashing.ts
-npx tsx 06_authentication/jwt_basics.ts
-npx tsx 06_authentication/register_login.ts        # needs db running
-npx tsx 06_authentication/auth_middleware.ts
-npx tsx 06_authentication/roles_rbac.ts
+node 06_authentication/password_hashing.js
+node 06_authentication/jwt_basics.js
+node 06_authentication/register_login.js        # needs db running
+node 06_authentication/auth_middleware.js
+node 06_authentication/roles_rbac.js
 ```
 
 ## Then
 
-- `npx tsx 06_authentication/exercises.ts` once you complete the TODOs.
+- `node 06_authentication/exercises.js` once you complete the TODOs.
 - Mini-project: **`mini_projects/03_notes_api_with_auth/`** — synthesize ch 01-06 into a per-user notes API.
 - Next: `07_middleware_and_cors/`.
 

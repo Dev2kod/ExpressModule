@@ -13,13 +13,13 @@ REST publish, WebSocket subscribe. One Node process, in-memory channel state. (S
 
 ```
 src/
-├── index.ts
-├── app.ts
+├── index.js
+├── app.js
 ├── ws/
-│   └── manager.ts        # RoomManager from ch 11
+│   └── manager.js        # RoomManager from ch 11
 └── routes/
-    ├── publish.ts
-    └── channels.ts
+    ├── publish.js
+    └── channels.js
 ```
 
 ## Run (the reference)

@@ -21,18 +21,18 @@ This one has no `reference/`. You're synthesizing chapters 01–06 — design th
 
 ```
 src/
-├── index.ts
-├── app.ts                # createApp(); error middleware; mount routers
+├── index.js
+├── app.js                # createApp(); error middleware; mount routers
 ├── core/
-│   ├── config.ts         # Zod-validated env settings
-│   └── security.ts       # bcrypt + JWT helpers
-├── db.ts                 # PrismaClient singleton
+│   ├── config.js         # Zod-validated env settings
+│   └── security.js       # bcrypt + JWT helpers
+├── db.js                 # PrismaClient singleton
 ├── middleware/
-│   ├── auth.ts           # requireAuth
-│   └── error.ts
+│   ├── auth.js           # requireAuth
+│   └── error.js
 └── routers/
-    ├── auth.ts
-    └── notes.ts
+    ├── auth.js
+    └── notes.js
 prisma/
 └── schema.prisma         # User, Note, Tag, NotesTags (M:N)
 ```
@@ -45,9 +45,9 @@ cd D:\Dev\my-notes-api
 npm init -y
 # install deps (see ../../package.json for versions)
 # write prisma/schema.prisma
-docker compose -f ../NodeExpress/tut/docker-compose.yml up -d db
+# make sure your local Postgres is running (see ../NodeExpress/tut/SETUP.md)
 npx prisma migrate dev
-tsx watch src/index.ts
+node --watch src/index.js
 ```
 
 ## When you're done

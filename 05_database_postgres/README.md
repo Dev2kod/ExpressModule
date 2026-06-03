@@ -1,13 +1,13 @@
 # 05 — Database (Postgres + Prisma)
 
-Persistent storage. Async all the way down. Postgres in Docker. Prisma 5 for the schema, client, and migrations.
+Persistent storage. Async all the way down. A local Postgres install. Prisma 5 for the schema, client, and migrations.
 
 ## Prerequisites
 
 From the tut root:
 
 ```powershell
-docker compose up -d db
+# make sure your local Postgres is running and the node_tut database exists (see SETUP.md)
 Copy-Item .env.example .env   # if you haven't already
 npm install
 npm run prisma:generate
@@ -18,21 +18,21 @@ This creates `User` and `Note` tables in your local Postgres (see `prisma/schema
 
 ## Files (in order)
 
-1. `prisma_setup.ts` — what the prisma schema does and how `prisma migrate dev` flows.
-2. `client_singleton.ts` — one `PrismaClient` per process — and why dev hot-reload makes that tricky.
+1. `prisma_setup.js` — what the prisma schema does and how `prisma migrate dev` flows.
+2. `client_singleton.js` — one `PrismaClient` per process — and why dev hot-reload makes that tricky.
 3. `models.md` — read the Note + User schema you just migrated.
-4. `crud.ts` — create / read / update / delete with Prisma; includes transactions.
-5. `demo_app.ts` — an Express app wiring routes to Prisma.
-6. `seed.ts` — populate dev data.
+4. `crud.js` — create / read / update / delete with Prisma; includes transactions.
+5. `demo_app.js` — an Express app wiring routes to Prisma.
+6. `seed.js` — populate dev data.
 7. `migrations_intro.md` — `migrate dev` vs `migrate deploy`, when to reset, the rule of never editing applied migrations.
 
 ## Run them
 
 ```powershell
-npx tsx 05_database_postgres/prisma_setup.ts
-npx tsx 05_database_postgres/client_singleton.ts
-npx tsx 05_database_postgres/crud.ts
-npx tsx 05_database_postgres/demo_app.ts
+node 05_database_postgres/prisma_setup.js
+node 05_database_postgres/client_singleton.js
+node 05_database_postgres/crud.js
+node 05_database_postgres/demo_app.js
 # in another shell:
 curl http://localhost:3000/notes
 ```
@@ -45,7 +45,7 @@ npm run prisma:studio
 
 ## Then
 
-- Fill TODOs in `exercises.ts` (add a `Tag` model with M:N to `Note`). Verify by hand in Prisma Studio.
+- Fill TODOs in `exercises.js` (add a `Tag` model with M:N to `Note`). Verify by hand in Prisma Studio.
 - Mini-project: **`mini_projects/02_url_shortener/`** — your first real DB-backed app.
 - Next: `06_authentication/`.
 

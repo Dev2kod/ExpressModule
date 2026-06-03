@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
     "prisma:migrate": "prisma migrate dev",
     "prisma:generate": "prisma generate"
   }

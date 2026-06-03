@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Node.js + Express + TypeScript learning pathway",
+  "description": "Node.js + Express + JavaScript learning pathway",
   "workspaces": [
     "capstone_blog_api",
     "mini_projects/01_todo_api/starter",
@@ -12,7 +12,7 @@
     "mini_projects/05_realtime_notifications/reference"
   ],
   "scripts": {
-    "dev:ch": "tsx",
+    "dev:ch": "node",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
@@ -20,7 +20,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "node prisma/seed.js"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -51,25 +51,10 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@types/bcrypt": "^5.0.2",
-    "@types/cors": "^2.8.17",
-    "@types/express": "^4.17.21",
-    "@types/jsonwebtoken": "^9.0.7",
-    "@types/morgan": "^1.9.9",
-    "@types/multer": "^1.4.12",
-    "@types/node": "^22.10.2",
-    "@types/supertest": "^6.0.2",
-    "@types/swagger-ui-express": "^4.1.7",
-    "@types/ws": "^8.5.13",
-    "@typescript-eslint/eslint-plugin": "^8.18.2",
-    "@typescript-eslint/parser": "^8.18.2",
     "eslint": "^9.17.0",
     "prettier": "^3.4.2",
     "prisma": "^5.22.0",
-    "reflect-metadata": "^0.2.2",
     "supertest": "^7.0.0",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }
 }

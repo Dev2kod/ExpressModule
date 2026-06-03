@@ -59,8 +59,8 @@
 
 ## Week 11 — Ship it
 
-- `13_deployment/` — read all notes, build the example Dockerfile, write a CI workflow.
-- **Checkpoint:** a green CI run builds and pushes an image.
+- `13_deployment/` — read all notes, set up pm2 + nginx, write a CI workflow.
+- **Checkpoint:** a green CI run lints and tests on every push.
 
 ## Week 12 — Capstone
 

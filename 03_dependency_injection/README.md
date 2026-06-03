@@ -11,27 +11,27 @@ The remaining 5% is a real DI container (tsyringe, awilix). We'll show one brief
 
 ## Files (in order)
 
-1. `basic_factory.ts` — `createApp({ db, clock })` returns an app that uses those deps.
-2. `app_locals.ts` — same idea via `req.app.locals`. When to use which.
-3. `sub_deps.ts` — deps that depend on other deps (service uses repo uses db).
-4. `class_deps.ts` — class-based services with constructor injection.
-5. `tsyringe_intro.ts` — decorator-driven DI container. The "this is what `Depends` resembles" version.
-6. `testing_overrides.ts` — swap real deps for fakes in tests, no mocking library needed.
+1. `basic_factory.js` — `createApp({ db, clock })` returns an app that uses those deps.
+2. `app_locals.js` — same idea via `req.app.locals`. When to use which.
+3. `sub_deps.js` — deps that depend on other deps (service uses repo uses db).
+4. `class_deps.js` — class-based services with constructor injection.
+5. `tsyringe_intro.js` — DI container with explicit registration (decorators need TypeScript, so we wire it by hand). The "this is what `Depends` resembles" version.
+6. `testing_overrides.js` — swap real deps for fakes in tests, no mocking library needed.
 
 ## Run them
 
 ```powershell
-npx tsx 03_dependency_injection/basic_factory.ts
-npx tsx 03_dependency_injection/app_locals.ts
-npx tsx 03_dependency_injection/sub_deps.ts
-npx tsx 03_dependency_injection/class_deps.ts
-npx tsx 03_dependency_injection/tsyringe_intro.ts
-npx tsx 03_dependency_injection/testing_overrides.ts
+node 03_dependency_injection/basic_factory.js
+node 03_dependency_injection/app_locals.js
+node 03_dependency_injection/sub_deps.js
+node 03_dependency_injection/class_deps.js
+node 03_dependency_injection/tsyringe_intro.js
+node 03_dependency_injection/testing_overrides.js
 ```
 
 ## Then
 
-- `npx tsx 03_dependency_injection/exercises.ts` once you complete the TODOs.
+- `node 03_dependency_injection/exercises.js` once you complete the TODOs.
 - Next: `04_error_handling/`.
 
 ## Mental model

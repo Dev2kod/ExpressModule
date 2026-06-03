@@ -4,28 +4,27 @@ Two related concerns: handling user-uploaded files, and offloading slow work so 
 
 ## Files (in order)
 
-1. `multer_upload.ts` — single + multi-file uploads, MIME and size limits.
-2. `streaming_response.ts` — stream a file back with `pipeline`; range requests; backpressure.
-3. `signed_urls.ts` — HMAC-signed URLs with expiry; share without auth.
-4. `inprocess_queue.ts` — toy queue with `EventEmitter`. See the limits.
-5. `bullmq_intro.ts` — real queue: producer + worker, retries, scheduled jobs. Needs Redis.
+1. `multer_upload.js` — single + multi-file uploads, MIME and size limits.
+2. `streaming_response.js` — stream a file back with `pipeline`; range requests; backpressure.
+3. `signed_urls.js` — HMAC-signed URLs with expiry; share without auth.
+4. `inprocess_queue.js` — toy queue with `EventEmitter`. See the limits.
+5. `bullmq_intro.js` — real queue: producer + worker, retries, scheduled jobs. Needs Redis.
 
 ## Run them
 
 ```powershell
-# Redis is needed for bullmq_intro:
-docker compose up -d redis
+# Redis is needed for bullmq_intro — make sure your local Redis is running (redis-cli ping)
 
-npx tsx 08_files_and_background_tasks/multer_upload.ts
-npx tsx 08_files_and_background_tasks/streaming_response.ts
-npx tsx 08_files_and_background_tasks/signed_urls.ts
-npx tsx 08_files_and_background_tasks/inprocess_queue.ts
-npx tsx 08_files_and_background_tasks/bullmq_intro.ts
+node 08_files_and_background_tasks/multer_upload.js
+node 08_files_and_background_tasks/streaming_response.js
+node 08_files_and_background_tasks/signed_urls.js
+node 08_files_and_background_tasks/inprocess_queue.js
+node 08_files_and_background_tasks/bullmq_intro.js
 ```
 
 ## Then
 
-- `npx tsx 08_files_and_background_tasks/exercises.ts` once you complete the TODOs.
+- `node 08_files_and_background_tasks/exercises.js` once you complete the TODOs.
 - Mini-project: **`mini_projects/04_file_upload_service/`** — uploads + scan job + signed download URLs.
 - Next: `09_testing/`.
 

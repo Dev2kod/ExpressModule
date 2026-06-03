@@ -14,27 +14,27 @@ Each middleware can mutate `req` and `res`, short-circuit by sending a response,
 
 ## Files (in order)
 
-1. `cors_setup.ts` — what CORS actually is and how to configure it.
-2. `helmet_security.ts` — sensible defaults for HTTP security headers.
-3. `logging_pino.ts` — structured request logs with `pino-http`.
-4. `request_id.ts` — propagate `X-Request-ID` and put it on every log line.
-5. `rate_limit.ts` — `express-rate-limit` with a note on Redis-backed multi-instance setups.
-6. `custom_middleware.ts` — write your own. Adds a `Server-Timing` response header.
+1. `cors_setup.js` — what CORS actually is and how to configure it.
+2. `helmet_security.js` — sensible defaults for HTTP security headers.
+3. `logging_pino.js` — structured request logs with `pino-http`.
+4. `request_id.js` — propagate `X-Request-ID` and put it on every log line.
+5. `rate_limit.js` — `express-rate-limit` with a note on Redis-backed multi-instance setups.
+6. `custom_middleware.js` — write your own. Adds a `Server-Timing` response header.
 
 ## Run them
 
 ```powershell
-npx tsx 07_middleware_and_cors/cors_setup.ts
-npx tsx 07_middleware_and_cors/helmet_security.ts
-npx tsx 07_middleware_and_cors/logging_pino.ts
-npx tsx 07_middleware_and_cors/request_id.ts
-npx tsx 07_middleware_and_cors/rate_limit.ts
-npx tsx 07_middleware_and_cors/custom_middleware.ts
+node 07_middleware_and_cors/cors_setup.js
+node 07_middleware_and_cors/helmet_security.js
+node 07_middleware_and_cors/logging_pino.js
+node 07_middleware_and_cors/request_id.js
+node 07_middleware_and_cors/rate_limit.js
+node 07_middleware_and_cors/custom_middleware.js
 ```
 
 ## Then
 
-- `npx tsx 07_middleware_and_cors/exercises.ts` once you complete the TODOs.
+- `node 07_middleware_and_cors/exercises.js` once you complete the TODOs.
 - Next: `08_files_and_background_tasks/`.
 
 ## What CORS actually is

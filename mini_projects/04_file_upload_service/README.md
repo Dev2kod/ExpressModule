@@ -23,14 +23,14 @@ Store files on disk under `./uploads/`. Real apps stream to S3; same multer API.
 
 ## Suggested deps
 
-`express zod multer bullmq ioredis`, dev: `tsx vitest supertest @types/multer`.
+`express zod multer bullmq ioredis`, dev: `vitest supertest`.
 
 ## Run
 
 ```powershell
-docker compose -f ../../docker-compose.yml up -d redis
+# make sure your local Redis is running (redis-cli ping -> PONG)
 npm install
-tsx watch src/index.ts
+node --watch src/index.js
 ```
 
 ## When you're done

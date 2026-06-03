@@ -1,9 +1,9 @@
 // pm2 ecosystem file — process manager + cluster mode.
 //
-// Why pm2 in 2026? In Docker, you usually don't need it (the orchestrator
-// restarts on crash). On bare-metal / single-VPS deployments, pm2 still earns
-// its keep: cluster mode forks one worker per CPU, log rotation is built in,
-// pm2 startup writes a systemd/launchd unit that survives reboots.
+// Why pm2? On a bare-metal / single-VPS deployment it earns its keep:
+// cluster mode forks one worker per CPU, it restarts the app on crash,
+// log rotation is built in, and `pm2 startup` writes a systemd/launchd
+// unit so the app survives reboots.
 //
 // Run:
 //   npm i -g pm2

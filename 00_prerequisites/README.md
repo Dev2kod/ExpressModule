@@ -6,27 +6,27 @@ If you already know these, skim the files and jump to module 01.
 
 ## Files (in order)
 
-1. `ts_basics.ts` — narrow vs wide types, `unknown` vs `any`, discriminated unions, `satisfies`.
-2. `modern_js.ts` — ESM imports, destructuring, optional chaining, nullish coalescing, spread.
-3. `async_await.ts` — Promises, `await`, `Promise.all` vs `allSettled`, when NOT to be async.
-4. `node_runtime.ts` — what `process`, `node:` builtins, and `package.json` actually do.
+1. `ts_basics.js` — narrow vs wide types, `unknown` vs `any`, discriminated unions, `satisfies`.
+2. `modern_js.js` — ESM imports, destructuring, optional chaining, nullish coalescing, spread.
+3. `async_await.js` — Promises, `await`, `Promise.all` vs `allSettled`, when NOT to be async.
+4. `node_runtime.js` — what `process`, `node:` builtins, and `package.json` actually do.
 
 ## Run them
 
 ```powershell
 cd 00_prerequisites
-npx tsx ts_basics.ts
-npx tsx modern_js.ts
-npx tsx async_await.ts
-npx tsx node_runtime.ts
+node ts_basics.js
+node modern_js.js
+node async_await.js
+node node_runtime.js
 ```
 
 Each file prints small demonstrations to the console. Read the output and the source together.
 
 ## Then
 
-- Fill the TODOs in `exercises.ts`, then `npx tsx exercises.ts` should print `All exercises passed.`
-- Peek at `solutions.ts` only after you've tried.
+- Fill the TODOs in `exercises.js`, then `node exercises.js` should print `All exercises passed.`
+- Peek at `solutions.js` only after you've tried.
 - Next: `01_express_basics/`.
 
 ## Mental model

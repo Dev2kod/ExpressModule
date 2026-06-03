@@ -4,27 +4,27 @@ The rule: **async is for I/O, not CPU.** Memorize it. Most performance bugs in N
 
 ## Files (in order)
 
-1. `event_loop.ts` — `setImmediate` vs `setTimeout(0)` vs `process.nextTick` vs `queueMicrotask`.
-2. `promises_concurrency.ts` — `Promise.all` vs `allSettled`, bounded concurrency, `p-limit` pattern by hand.
-3. `streams_backpressure.ts` — pipe vs `pipeline`, why one leaks errors.
-4. `async_iterators.ts` — `for await...of`, generator-driven pagination.
-5. `worker_threads_intro.ts` — when async helps, and when you need a separate thread.
-6. `undici_http.ts` — outbound HTTP with `undici.fetch`, keep-alive agent, AbortController.
+1. `event_loop.js` — `setImmediate` vs `setTimeout(0)` vs `process.nextTick` vs `queueMicrotask`.
+2. `promises_concurrency.js` — `Promise.all` vs `allSettled`, bounded concurrency, `p-limit` pattern by hand.
+3. `streams_backpressure.js` — pipe vs `pipeline`, why one leaks errors.
+4. `async_iterators.js` — `for await...of`, generator-driven pagination.
+5. `worker_threads_intro.js` — when async helps, and when you need a separate thread.
+6. `undici_http.js` — outbound HTTP with `undici.fetch`, keep-alive agent, AbortController.
 
 ## Run them
 
 ```powershell
-npx tsx 10_async_deep_dive/event_loop.ts
-npx tsx 10_async_deep_dive/promises_concurrency.ts
-npx tsx 10_async_deep_dive/streams_backpressure.ts
-npx tsx 10_async_deep_dive/async_iterators.ts
-npx tsx 10_async_deep_dive/worker_threads_intro.ts
-npx tsx 10_async_deep_dive/undici_http.ts
+node 10_async_deep_dive/event_loop.js
+node 10_async_deep_dive/promises_concurrency.js
+node 10_async_deep_dive/streams_backpressure.js
+node 10_async_deep_dive/async_iterators.js
+node 10_async_deep_dive/worker_threads_intro.js
+node 10_async_deep_dive/undici_http.js
 ```
 
 ## Then
 
-- `npx tsx 10_async_deep_dive/exercises.ts` once you complete the TODOs.
+- `node 10_async_deep_dive/exercises.js` once you complete the TODOs.
 - Next: `11_websockets/`.
 
 ## Async cheat-table

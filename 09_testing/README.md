@@ -4,12 +4,12 @@ vitest for the test runner, supertest for making HTTP requests to your app in-pr
 
 ## Files (in order)
 
-1. `app_under_test.ts` — exports `createApp(deps)` so tests can pass fakes.
-2. `test_basics.spec.ts` — vitest + supertest happy paths.
-3. `test_with_db.spec.ts` — per-test transaction rollback against a real Postgres.
-4. `fixtures.ts` — `withAuthUser()` helper that registers + logs in once.
-5. `mocks_and_overrides.spec.ts` — inject a fake repo via `createApp({ db: fakeDb })`.
-6. `vitest.config.ts` — test setup, env loading, the test DB reset hook.
+1. `app_under_test.js` — exports `createApp(deps)` so tests can pass fakes.
+2. `test_basics.spec.js` — vitest + supertest happy paths.
+3. `test_with_db.spec.js` — per-test transaction rollback against a real Postgres.
+4. `fixtures.js` — `withAuthUser()` helper that registers + logs in once.
+5. `mocks_and_overrides.spec.js` — inject a fake repo via `createApp({ db: fakeDb })`.
+6. `vitest.config.js` — test setup, env loading, the test DB reset hook.
 
 ## Run the tests
 
@@ -26,7 +26,7 @@ npm run test:watch -- 09_testing
 
 ## Then
 
-- `npx tsx 09_testing/exercises.ts` once you complete the TODOs.
+- `node 09_testing/exercises.js` once you complete the TODOs.
 - Go back to mini-projects 01–03 and add tests.
 - Next: `10_async_deep_dive/`.
 
